@@ -1,0 +1,2230 @@
+{
+  "meta": {
+    "version": "3.0.0",
+    "created": 1774000000000,
+    "modified": 1774000000000,
+    "name": "Autopoiesis",
+    "author": "Iannis"
+  },
+  "global": {
+    "rootNote": 2,
+    "scaleName": "dorian",
+    "gravity": 0.5,
+    "defaultEdgeBehaviour": "physical",
+    "masterBpm": 84
+  },
+  "scenes": [
+    {
+      "id": "scene-genesis",
+      "name": "I. Genesis",
+      "color": "#1d3557",
+      "durationBeats": 32,
+      "loopCount": -1,
+      "localBpm": 84,
+      "localRoot": 2,
+      "localScale": "dorian",
+      "enterTransition": {
+        "type": "cut",
+        "durationBeats": 0
+      },
+      "exitTransition": {
+        "type": "cut",
+        "durationBeats": 0
+      },
+      "jamTrigger": {
+        "midiNote": null,
+        "midiChannel": 1,
+        "quantize": "bar",
+        "phraseLength": 4
+      },
+      "nodes": [
+        {
+          "id": "pad",
+          "type": "source",
+          "x": 80,
+          "y": 120,
+          "props": {
+            "interval": 8,
+            "midiNote": 50,
+            "noteIndex": -2,
+            "intensity": 0.45
+          }
+        },
+        {
+          "id": "padT",
+          "type": "tunnel",
+          "x": 240,
+          "y": 120,
+          "props": {
+            "tunnelName": "Amnion",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sawtooth",
+                  "attack": 1.2,
+                  "decay": 4,
+                  "mix": 0.4
+                }
+              },
+              {
+                "type": "oscillator",
+                "props": {
+                  "ratio": 2,
+                  "wave": "sine",
+                  "attack": 0.9,
+                  "decay": 3.2,
+                  "mix": 0.5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "padF",
+          "type": "filter",
+          "x": 420,
+          "y": 120,
+          "props": {
+            "type": "lowpass",
+            "cutoff": 1200,
+            "resonance": 0.15,
+            "attack": 0.1,
+            "decay": 1,
+            "mod": 0
+          }
+        },
+        {
+          "id": "spkP",
+          "type": "speaker",
+          "x": 580,
+          "y": 120,
+          "props": {
+            "volume": 0.7,
+            "pan": -0.3,
+            "reverb": 0.8,
+            "releaseTime": 1
+          }
+        },
+        {
+          "id": "lfoB",
+          "type": "lfo",
+          "x": 420,
+          "y": 230,
+          "props": {
+            "rate": 0.06,
+            "shape": "sine",
+            "min": 500,
+            "max": 2600,
+            "phase": 0
+          }
+        },
+        {
+          "id": "womb",
+          "type": "source",
+          "x": 80,
+          "y": 300,
+          "props": {
+            "interval": 1,
+            "noteIndex": -1,
+            "intensity": 0.5
+          }
+        },
+        {
+          "id": "wgate",
+          "type": "gate",
+          "x": 175,
+          "y": 300,
+          "props": {
+            "probability": 0.55
+          }
+        },
+        {
+          "id": "q0",
+          "type": "quantizer",
+          "x": 260,
+          "y": 300,
+          "props": {
+            "strength": 1,
+            "mode": "nearest",
+            "useGlobalKey": true
+          }
+        },
+        {
+          "id": "sel0",
+          "type": "gate",
+          "x": 370,
+          "y": 300,
+          "props": {
+            "mode": "harmonic",
+            "harmonicThreshold": 0.9,
+            "probability": 0.5,
+            "useGlobalKey": true,
+            "energyThreshold": 0.1,
+            "densityThreshold": 8,
+            "scale": "major",
+            "root": 0
+          }
+        },
+        {
+          "id": "cell",
+          "type": "tunnel",
+          "x": 500,
+          "y": 300,
+          "props": {
+            "tunnelName": "Protocell",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sine",
+                  "attack": 0.01,
+                  "decay": 1.1,
+                  "mix": 0.9
+                }
+              },
+              {
+                "type": "oscillator",
+                "props": {
+                  "ratio": 3,
+                  "wave": "triangle",
+                  "attack": 0.005,
+                  "decay": 0.45,
+                  "mix": 0.22
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spk0",
+          "type": "speaker",
+          "x": 640,
+          "y": 300,
+          "props": {
+            "volume": 0.85,
+            "pan": 0,
+            "reverb": 0.6
+          }
+        },
+        {
+          "id": "wormIn",
+          "type": "teleporter",
+          "x": 500,
+          "y": 160,
+          "props": {
+            "channel": "A",
+            "isEntry": true
+          }
+        },
+        {
+          "id": "worm1",
+          "type": "teleporter",
+          "x": 760,
+          "y": 80,
+          "props": {
+            "channel": "A",
+            "isEntry": false
+          }
+        },
+        {
+          "id": "worm2",
+          "type": "teleporter",
+          "x": 760,
+          "y": 200,
+          "props": {
+            "channel": "A",
+            "isEntry": false
+          }
+        },
+        {
+          "id": "worm3",
+          "type": "teleporter",
+          "x": 760,
+          "y": 430,
+          "props": {
+            "channel": "A",
+            "isEntry": false
+          }
+        },
+        {
+          "id": "spkW1",
+          "type": "speaker",
+          "x": 860,
+          "y": 80,
+          "props": {
+            "volume": 0.4,
+            "pan": -0.7,
+            "reverb": 0.75
+          }
+        },
+        {
+          "id": "spkW2",
+          "type": "speaker",
+          "x": 1010,
+          "y": 200,
+          "props": {
+            "volume": 0.35,
+            "pan": 0.7,
+            "reverb": 0.8
+          }
+        },
+        {
+          "id": "spkW3",
+          "type": "speaker",
+          "x": 1105,
+          "y": 555,
+          "props": {
+            "volume": 0.3,
+            "pan": 0.2,
+            "reverb": 0.85
+          }
+        },
+        {
+          "id": "heart",
+          "type": "source",
+          "x": 80,
+          "y": 520,
+          "props": {
+            "interval": 4,
+            "midiNote": 38,
+            "noteIndex": -2,
+            "intensity": 0.8
+          }
+        },
+        {
+          "id": "hsplit",
+          "type": "splitter",
+          "x": 220,
+          "y": 520,
+          "props": {
+            "behavior": "broadcast"
+          }
+        },
+        {
+          "id": "heartT",
+          "type": "tunnel",
+          "x": 380,
+          "y": 560,
+          "props": {
+            "tunnelName": "Heart",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sine",
+                  "attack": 0.2,
+                  "decay": 2.5,
+                  "mix": 0.85
+                }
+              },
+              {
+                "type": "filter",
+                "props": {
+                  "cutoff": 300,
+                  "resonance": 0.2,
+                  "attack": 0.05,
+                  "decay": 0.8,
+                  "mod": 120
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkH",
+          "type": "speaker",
+          "x": 540,
+          "y": 560,
+          "props": {
+            "volume": 0.95,
+            "pan": 0,
+            "reverb": 0.4,
+            "holdTime": 0.3,
+            "releaseTime": 0.8
+          }
+        },
+        {
+          "id": "hmut",
+          "type": "mutator",
+          "x": 265,
+          "y": 450,
+          "props": {
+            "mode": "drift",
+            "probability": 0.85,
+            "gainDrift": 0.12,
+            "pitchDrift": 0,
+            "pitchRadiation": 0,
+            "cutoffDrift": 0,
+            "waveChange": false,
+            "targets": [
+              "gain"
+            ]
+          }
+        },
+        {
+          "id": "hgain",
+          "type": "gain",
+          "x": 345,
+          "y": 400,
+          "props": {
+            "value": 0.8
+          }
+        },
+        {
+          "id": "tsrc",
+          "type": "source",
+          "x": 80,
+          "y": 40,
+          "props": {
+            "interval": 16,
+            "midiNote": 62,
+            "noteIndex": -2,
+            "intensity": 0.3
+          }
+        },
+        {
+          "id": "tspl",
+          "type": "splitter",
+          "x": 200,
+          "y": 40,
+          "props": {
+            "behavior": "broadcast"
+          }
+        },
+        {
+          "id": "tg1",
+          "type": "gate",
+          "x": 320,
+          "y": 40,
+          "props": {
+            "probability": 0.5
+          }
+        },
+        {
+          "id": "st1",
+          "type": "scene_trigger",
+          "x": 440,
+          "y": 40,
+          "props": {
+            "targetSceneIndex": 1,
+            "behavior": "crossfade"
+          }
+        },
+        {
+          "id": "tg2",
+          "type": "gate",
+          "x": 320,
+          "y": 90,
+          "props": {
+            "probability": 0.15
+          }
+        },
+        {
+          "id": "st3",
+          "type": "scene_trigger",
+          "x": 440,
+          "y": 90,
+          "props": {
+            "targetSceneIndex": 3,
+            "behavior": "crossfade"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "pad",
+          "to": "padT",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e1",
+          "from": "padT",
+          "to": "padF",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e2",
+          "from": "padF",
+          "to": "spkP",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e3",
+          "from": "lfoB",
+          "to": "padF",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": "cutoff",
+          "weight": 1
+        },
+        {
+          "id": "e4",
+          "from": "womb",
+          "to": "wgate",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e5",
+          "from": "wgate",
+          "to": "q0",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e6",
+          "from": "q0",
+          "to": "sel0",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e7",
+          "from": "sel0",
+          "to": "cell",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e8",
+          "from": "cell",
+          "to": "spk0",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e9",
+          "from": "cell",
+          "to": "wormIn",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e10",
+          "from": "worm1",
+          "to": "spkW1",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e11",
+          "from": "worm2",
+          "to": "spkW2",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e12",
+          "from": "worm3",
+          "to": "spkW3",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e13",
+          "from": "heart",
+          "to": "hsplit",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e14",
+          "from": "hsplit",
+          "to": "heartT",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e15",
+          "from": "heartT",
+          "to": "spkH",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e16",
+          "from": "hsplit",
+          "to": "hmut",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e17",
+          "from": "hmut",
+          "to": "hgain",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e18",
+          "from": "hgain",
+          "to": "wgate",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": "probability",
+          "weight": 1
+        },
+        {
+          "id": "e19",
+          "from": "tsrc",
+          "to": "tspl",
+          "timingMode": "fixed",
+          "durationBeats": 2,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e20",
+          "from": "tspl",
+          "to": "tg1",
+          "timingMode": "fixed",
+          "durationBeats": 13,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e21",
+          "from": "tspl",
+          "to": "tg2",
+          "timingMode": "fixed",
+          "durationBeats": 13,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e22",
+          "from": "tg1",
+          "to": "st1",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e23",
+          "from": "tg2",
+          "to": "st3",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        }
+      ],
+      "annotations": [],
+      "regions": [],
+      "vizMode": "editor",
+      "vizConfig": null,
+      "vizTransition": {
+        "type": "crossfade",
+        "durationBeats": 2
+      }
+    },
+    {
+      "id": "scene-selection",
+      "name": "II. Selection",
+      "color": "#7b1f2b",
+      "durationBeats": 24,
+      "loopCount": -1,
+      "localBpm": 118,
+      "localRoot": 2,
+      "localScale": "phrygian",
+      "enterTransition": {
+        "type": "cut",
+        "durationBeats": 0
+      },
+      "exitTransition": {
+        "type": "cut",
+        "durationBeats": 0
+      },
+      "jamTrigger": {
+        "midiNote": null,
+        "midiChannel": 1,
+        "quantize": "bar",
+        "phraseLength": 4
+      },
+      "nodes": [
+        {
+          "id": "pA",
+          "type": "source",
+          "x": 60,
+          "y": 180,
+          "props": {
+            "interval": 2,
+            "midiNote": 62,
+            "noteIndex": -2,
+            "intensity": 0.55
+          }
+        },
+        {
+          "id": "pB",
+          "type": "source",
+          "x": 60,
+          "y": 420,
+          "props": {
+            "interval": 3,
+            "midiNote": 57,
+            "noteIndex": -2,
+            "intensity": 0.55
+          }
+        },
+        {
+          "id": "sA",
+          "type": "splitter",
+          "x": 200,
+          "y": 180,
+          "props": {
+            "behavior": "broadcast"
+          }
+        },
+        {
+          "id": "sB",
+          "type": "splitter",
+          "x": 230,
+          "y": 420,
+          "props": {
+            "behavior": "broadcast"
+          }
+        },
+        {
+          "id": "vA",
+          "type": "tunnel",
+          "x": 360,
+          "y": 120,
+          "props": {
+            "tunnelName": "Sinew",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "triangle",
+                  "attack": 0.03,
+                  "decay": 0.5,
+                  "mix": 0.85
+                }
+              },
+              {
+                "type": "modulator",
+                "props": {
+                  "rate": 6,
+                  "depth": 14,
+                  "delay": 0.15
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkA",
+          "type": "speaker",
+          "x": 500,
+          "y": 120,
+          "props": {
+            "volume": 0.7,
+            "pan": -0.65,
+            "reverb": 0.4
+          }
+        },
+        {
+          "id": "vB",
+          "type": "tunnel",
+          "x": 390,
+          "y": 480,
+          "props": {
+            "tunnelName": "Marrow",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sawtooth",
+                  "attack": 0.04,
+                  "decay": 0.45,
+                  "mix": 0.7
+                }
+              },
+              {
+                "type": "filter",
+                "props": {
+                  "cutoff": 900,
+                  "resonance": 0.3,
+                  "attack": 0.02,
+                  "decay": 0.3,
+                  "mod": 400
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkB",
+          "type": "speaker",
+          "x": 530,
+          "y": 480,
+          "props": {
+            "volume": 0.7,
+            "pan": 0.65,
+            "reverb": 0.4
+          }
+        },
+        {
+          "id": "cross",
+          "type": "crossover",
+          "x": 430,
+          "y": 300,
+          "props": {
+            "inheritance": "random",
+            "pitchFrom": "random",
+            "waveFrom": "random",
+            "gainMode": "average",
+            "timeout": 3
+          }
+        },
+        {
+          "id": "mut",
+          "type": "mutator",
+          "x": 560,
+          "y": 300,
+          "props": {
+            "mode": "drift",
+            "probability": 0.65,
+            "pitchDrift": 3,
+            "pitchRadiation": 12,
+            "gainDrift": 0.05,
+            "cutoffDrift": 0,
+            "waveChange": false,
+            "targets": [
+              "pitch"
+            ]
+          }
+        },
+        {
+          "id": "selg",
+          "type": "gate",
+          "x": 680,
+          "y": 300,
+          "props": {
+            "mode": "harmonic",
+            "harmonicThreshold": 0.9,
+            "probability": 0.5,
+            "useGlobalKey": true,
+            "energyThreshold": 0.1,
+            "densityThreshold": 8,
+            "scale": "major",
+            "root": 0
+          }
+        },
+        {
+          "id": "capg",
+          "type": "gate",
+          "x": 790,
+          "y": 300,
+          "props": {
+            "mode": "density",
+            "densityThreshold": 5,
+            "probability": 0.5,
+            "useGlobalKey": true,
+            "harmonicThreshold": 0.5,
+            "energyThreshold": 0.1,
+            "scale": "major",
+            "root": 0
+          }
+        },
+        {
+          "id": "qz",
+          "type": "quantizer",
+          "x": 890,
+          "y": 300,
+          "props": {
+            "strength": 1,
+            "mode": "nearest",
+            "useGlobalKey": true
+          }
+        },
+        {
+          "id": "bells",
+          "type": "tunnel",
+          "x": 985,
+          "y": 300,
+          "props": {
+            "tunnelName": "Offspring",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sine",
+                  "attack": 0.004,
+                  "decay": 1,
+                  "mix": 0.85
+                }
+              },
+              {
+                "type": "oscillator",
+                "props": {
+                  "ratio": 3,
+                  "wave": "triangle",
+                  "attack": 0.003,
+                  "decay": 0.4,
+                  "mix": 0.25
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkO",
+          "type": "speaker",
+          "x": 1085,
+          "y": 300,
+          "props": {
+            "volume": 0.8,
+            "pan": 0,
+            "reverb": 0.6
+          }
+        },
+        {
+          "id": "genIn",
+          "type": "teleporter",
+          "x": 890,
+          "y": 180,
+          "props": {
+            "channel": "B",
+            "isEntry": true
+          }
+        },
+        {
+          "id": "genOut",
+          "type": "teleporter",
+          "x": 310,
+          "y": 300,
+          "props": {
+            "channel": "B",
+            "isEntry": false
+          }
+        },
+        {
+          "id": "nz",
+          "type": "source",
+          "x": 60,
+          "y": 560,
+          "props": {
+            "interval": 0.5,
+            "noteIndex": -1,
+            "intensity": 0.4
+          }
+        },
+        {
+          "id": "ng",
+          "type": "gate",
+          "x": 180,
+          "y": 560,
+          "props": {
+            "probability": 0.55
+          }
+        },
+        {
+          "id": "nT",
+          "type": "tunnel",
+          "x": 300,
+          "y": 560,
+          "props": {
+            "tunnelName": "Chitin",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "white",
+                  "attack": 0.002,
+                  "decay": 0.12,
+                  "mix": 0.5
+                }
+              },
+              {
+                "type": "filter",
+                "props": {
+                  "type": "highpass",
+                  "cutoff": 3000,
+                  "resonance": 0.4,
+                  "attack": 0.001,
+                  "decay": 0.08,
+                  "mod": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkN",
+          "type": "speaker",
+          "x": 420,
+          "y": 560,
+          "props": {
+            "volume": 0.5,
+            "pan": 0.25,
+            "reverb": 0.3
+          }
+        },
+        {
+          "id": "tsrc",
+          "type": "source",
+          "x": 60,
+          "y": 40,
+          "props": {
+            "interval": 12,
+            "midiNote": 62,
+            "noteIndex": -2,
+            "intensity": 0.3
+          }
+        },
+        {
+          "id": "tspl",
+          "type": "splitter",
+          "x": 180,
+          "y": 40,
+          "props": {
+            "behavior": "broadcast"
+          }
+        },
+        {
+          "id": "tg1",
+          "type": "gate",
+          "x": 300,
+          "y": 40,
+          "props": {
+            "probability": 0.5
+          }
+        },
+        {
+          "id": "st2",
+          "type": "scene_trigger",
+          "x": 420,
+          "y": 40,
+          "props": {
+            "targetSceneIndex": 2,
+            "behavior": "crossfade"
+          }
+        },
+        {
+          "id": "tg2",
+          "type": "gate",
+          "x": 300,
+          "y": 90,
+          "props": {
+            "probability": 0.25
+          }
+        },
+        {
+          "id": "st0",
+          "type": "scene_trigger",
+          "x": 420,
+          "y": 90,
+          "props": {
+            "targetSceneIndex": 0,
+            "behavior": "crossfade"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e24",
+          "from": "pA",
+          "to": "sA",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e25",
+          "from": "sA",
+          "to": "vA",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e26",
+          "from": "vA",
+          "to": "spkA",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e27",
+          "from": "pB",
+          "to": "sB",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e28",
+          "from": "sB",
+          "to": "vB",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e29",
+          "from": "vB",
+          "to": "spkB",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e30",
+          "from": "sA",
+          "to": "cross",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e31",
+          "from": "sB",
+          "to": "cross",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e32",
+          "from": "cross",
+          "to": "mut",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e33",
+          "from": "mut",
+          "to": "selg",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e34",
+          "from": "selg",
+          "to": "capg",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e35",
+          "from": "capg",
+          "to": "qz",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e36",
+          "from": "qz",
+          "to": "bells",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e37",
+          "from": "bells",
+          "to": "spkO",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e38",
+          "from": "qz",
+          "to": "genIn",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e39",
+          "from": "genOut",
+          "to": "cross",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e40",
+          "from": "nz",
+          "to": "ng",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e41",
+          "from": "ng",
+          "to": "nT",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e42",
+          "from": "nT",
+          "to": "spkN",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e43",
+          "from": "tsrc",
+          "to": "tspl",
+          "timingMode": "fixed",
+          "durationBeats": 2,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e44",
+          "from": "tspl",
+          "to": "tg1",
+          "timingMode": "fixed",
+          "durationBeats": 9,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e45",
+          "from": "tspl",
+          "to": "tg2",
+          "timingMode": "fixed",
+          "durationBeats": 9,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e46",
+          "from": "tg1",
+          "to": "st2",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e47",
+          "from": "tg2",
+          "to": "st0",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        }
+      ],
+      "annotations": [],
+      "regions": [],
+      "vizMode": "editor",
+      "vizConfig": null,
+      "vizTransition": {
+        "type": "crossfade",
+        "durationBeats": 2
+      }
+    },
+    {
+      "id": "scene-bloom",
+      "name": "III. Bloom",
+      "color": "#e9c46a",
+      "durationBeats": 48,
+      "loopCount": -1,
+      "localBpm": 96,
+      "localRoot": 2,
+      "localScale": "lydian",
+      "enterTransition": {
+        "type": "cut",
+        "durationBeats": 0
+      },
+      "exitTransition": {
+        "type": "cut",
+        "durationBeats": 0
+      },
+      "jamTrigger": {
+        "midiNote": null,
+        "midiChannel": 1,
+        "quantize": "bar",
+        "phraseLength": 4
+      },
+      "nodes": [
+        {
+          "id": "stem",
+          "type": "source",
+          "x": 60,
+          "y": 300,
+          "props": {
+            "interval": 2,
+            "midiNote": 62,
+            "noteIndex": -2,
+            "intensity": 0.5
+          }
+        },
+        {
+          "id": "esp",
+          "type": "splitter",
+          "x": 220,
+          "y": 300,
+          "props": {
+            "behavior": "broadcast",
+            "entangled": true
+          }
+        },
+        {
+          "id": "eu",
+          "type": "pitch",
+          "x": 400,
+          "y": 180,
+          "props": {
+            "shift": 7
+          }
+        },
+        {
+          "id": "uT",
+          "type": "tunnel",
+          "x": 560,
+          "y": 180,
+          "props": {
+            "tunnelName": "Petal Hi",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sine",
+                  "attack": 0.05,
+                  "decay": 1.6,
+                  "mix": 0.8
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkU",
+          "type": "speaker",
+          "x": 720,
+          "y": 180,
+          "props": {
+            "volume": 0.7,
+            "pan": -0.5,
+            "reverb": 0.7
+          }
+        },
+        {
+          "id": "em",
+          "type": "mutator",
+          "x": 400,
+          "y": 420,
+          "props": {
+            "mode": "drift",
+            "probability": 0.5,
+            "pitchDrift": 2,
+            "pitchRadiation": 8,
+            "gainDrift": 0,
+            "cutoffDrift": 0,
+            "waveChange": false,
+            "targets": [
+              "pitch"
+            ]
+          }
+        },
+        {
+          "id": "lT",
+          "type": "tunnel",
+          "x": 560,
+          "y": 420,
+          "props": {
+            "tunnelName": "Petal Lo",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "triangle",
+                  "attack": 0.06,
+                  "decay": 1.7,
+                  "mix": 0.8
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkV",
+          "type": "speaker",
+          "x": 720,
+          "y": 420,
+          "props": {
+            "volume": 0.7,
+            "pan": 0.5,
+            "reverb": 0.7
+          }
+        },
+        {
+          "id": "lfoM",
+          "type": "lfo",
+          "x": 400,
+          "y": 310,
+          "props": {
+            "rate": 0.09,
+            "shape": "sine",
+            "min": 0.15,
+            "max": 0.85,
+            "phase": 0
+          }
+        },
+        {
+          "id": "d1",
+          "type": "delay",
+          "x": 300,
+          "y": 90,
+          "props": {
+            "delayTime": 0.75
+          }
+        },
+        {
+          "id": "gl",
+          "type": "tunnel",
+          "x": 460,
+          "y": 90,
+          "props": {
+            "tunnelName": "Pollen",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sine",
+                  "attack": 0.003,
+                  "decay": 0.35,
+                  "mix": 0.6
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkG",
+          "type": "speaker",
+          "x": 620,
+          "y": 90,
+          "props": {
+            "volume": 0.5,
+            "pan": -0.2,
+            "reverb": 0.7
+          }
+        },
+        {
+          "id": "d2",
+          "type": "delay",
+          "x": 300,
+          "y": 520,
+          "props": {
+            "delayTime": 1.5
+          }
+        },
+        {
+          "id": "gd",
+          "type": "gain",
+          "x": 440,
+          "y": 545,
+          "props": {
+            "value": 0.55
+          }
+        },
+        {
+          "id": "gl2",
+          "type": "tunnel",
+          "x": 580,
+          "y": 545,
+          "props": {
+            "tunnelName": "Spore",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "ratio": 2,
+                  "wave": "sine",
+                  "attack": 0.004,
+                  "decay": 0.3,
+                  "mix": 0.5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkG2",
+          "type": "speaker",
+          "x": 720,
+          "y": 545,
+          "props": {
+            "volume": 0.45,
+            "pan": 0.3,
+            "reverb": 0.75
+          }
+        },
+        {
+          "id": "gr",
+          "type": "source",
+          "x": 60,
+          "y": 520,
+          "props": {
+            "interval": 8,
+            "midiNote": 45,
+            "noteIndex": -2,
+            "intensity": 0.6
+          }
+        },
+        {
+          "id": "grT",
+          "type": "tunnel",
+          "x": 180,
+          "y": 575,
+          "props": {
+            "tunnelName": "Root",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sawtooth",
+                  "attack": 0.6,
+                  "decay": 3.5,
+                  "mix": 0.5
+                }
+              },
+              {
+                "type": "filter",
+                "props": {
+                  "cutoff": 500,
+                  "resonance": 0.25,
+                  "attack": 0.1,
+                  "decay": 1.2,
+                  "mod": 200
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkR",
+          "type": "speaker",
+          "x": 330,
+          "y": 590,
+          "props": {
+            "volume": 0.8,
+            "pan": 0,
+            "reverb": 0.55
+          }
+        },
+        {
+          "id": "tsrc",
+          "type": "source",
+          "x": 60,
+          "y": 40,
+          "props": {
+            "interval": 16,
+            "midiNote": 62,
+            "noteIndex": -2,
+            "intensity": 0.3
+          }
+        },
+        {
+          "id": "tspl",
+          "type": "splitter",
+          "x": 180,
+          "y": 40,
+          "props": {
+            "behavior": "broadcast"
+          }
+        },
+        {
+          "id": "tg1",
+          "type": "gate",
+          "x": 300,
+          "y": 40,
+          "props": {
+            "probability": 0.5
+          }
+        },
+        {
+          "id": "st3",
+          "type": "scene_trigger",
+          "x": 420,
+          "y": 40,
+          "props": {
+            "targetSceneIndex": 3,
+            "behavior": "crossfade"
+          }
+        },
+        {
+          "id": "tg2",
+          "type": "gate",
+          "x": 300,
+          "y": 90,
+          "props": {
+            "probability": 0.2
+          }
+        },
+        {
+          "id": "st1",
+          "type": "scene_trigger",
+          "x": 420,
+          "y": 90,
+          "props": {
+            "targetSceneIndex": 1,
+            "behavior": "crossfade"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e48",
+          "from": "stem",
+          "to": "esp",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e49",
+          "from": "esp",
+          "to": "eu",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e50",
+          "from": "eu",
+          "to": "uT",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e51",
+          "from": "uT",
+          "to": "spkU",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e52",
+          "from": "esp",
+          "to": "em",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e53",
+          "from": "em",
+          "to": "lT",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e54",
+          "from": "lT",
+          "to": "spkV",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e55",
+          "from": "lfoM",
+          "to": "em",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": "probability",
+          "weight": 1
+        },
+        {
+          "id": "e56",
+          "from": "esp",
+          "to": "d1",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e57",
+          "from": "d1",
+          "to": "gl",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e58",
+          "from": "gl",
+          "to": "spkG",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e59",
+          "from": "esp",
+          "to": "d2",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e60",
+          "from": "d2",
+          "to": "gd",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e61",
+          "from": "gd",
+          "to": "gl2",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e62",
+          "from": "gl2",
+          "to": "spkG2",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e63",
+          "from": "gr",
+          "to": "grT",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e64",
+          "from": "grT",
+          "to": "spkR",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e65",
+          "from": "tsrc",
+          "to": "tspl",
+          "timingMode": "fixed",
+          "durationBeats": 2,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e66",
+          "from": "tspl",
+          "to": "tg1",
+          "timingMode": "fixed",
+          "durationBeats": 13,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e67",
+          "from": "tspl",
+          "to": "tg2",
+          "timingMode": "fixed",
+          "durationBeats": 13,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e68",
+          "from": "tg1",
+          "to": "st3",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e69",
+          "from": "tg2",
+          "to": "st1",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        }
+      ],
+      "annotations": [],
+      "regions": [],
+      "vizMode": "editor",
+      "vizConfig": null,
+      "vizTransition": {
+        "type": "crossfade",
+        "durationBeats": 2
+      }
+    },
+    {
+      "id": "scene-senescence",
+      "name": "IV. Senescence",
+      "color": "#4a4e69",
+      "durationBeats": 32,
+      "loopCount": -1,
+      "localBpm": 56,
+      "localRoot": 2,
+      "localScale": "minor",
+      "enterTransition": {
+        "type": "cut",
+        "durationBeats": 0
+      },
+      "exitTransition": {
+        "type": "cut",
+        "durationBeats": 0
+      },
+      "jamTrigger": {
+        "midiNote": null,
+        "midiChannel": 1,
+        "quantize": "bar",
+        "phraseLength": 4
+      },
+      "nodes": [
+        {
+          "id": "sh",
+          "type": "source",
+          "x": 80,
+          "y": 480,
+          "props": {
+            "interval": 8,
+            "midiNote": 38,
+            "noteIndex": -2,
+            "intensity": 0.7
+          }
+        },
+        {
+          "id": "shT",
+          "type": "tunnel",
+          "x": 260,
+          "y": 520,
+          "props": {
+            "tunnelName": "Ember",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sine",
+                  "attack": 0.4,
+                  "decay": 5,
+                  "mix": 0.8
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkS",
+          "type": "speaker",
+          "x": 440,
+          "y": 555,
+          "props": {
+            "volume": 0.85,
+            "pan": 0,
+            "reverb": 0.7,
+            "holdTime": 0.5,
+            "releaseTime": 1.5
+          }
+        },
+        {
+          "id": "gs",
+          "type": "source",
+          "x": 80,
+          "y": 160,
+          "props": {
+            "interval": 4,
+            "noteIndex": -1,
+            "intensity": 0.35
+          }
+        },
+        {
+          "id": "gq",
+          "type": "quantizer",
+          "x": 240,
+          "y": 160,
+          "props": {
+            "strength": 0.55,
+            "mode": "nearest",
+            "useGlobalKey": true
+          }
+        },
+        {
+          "id": "gg",
+          "type": "gate",
+          "x": 380,
+          "y": 160,
+          "props": {
+            "probability": 0.5
+          }
+        },
+        {
+          "id": "gT",
+          "type": "tunnel",
+          "x": 520,
+          "y": 160,
+          "props": {
+            "tunnelName": "Glass",
+            "subNodes": [
+              {
+                "type": "oscillator",
+                "props": {
+                  "wave": "sine",
+                  "attack": 0.01,
+                  "decay": 2.8,
+                  "mix": 0.6
+                }
+              },
+              {
+                "type": "oscillator",
+                "props": {
+                  "ratio": 4,
+                  "wave": "sine",
+                  "attack": 0.008,
+                  "decay": 1.2,
+                  "mix": 0.15
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "spkGl",
+          "type": "speaker",
+          "x": 680,
+          "y": 160,
+          "props": {
+            "volume": 0.55,
+            "pan": -0.3,
+            "reverb": 0.85
+          }
+        },
+        {
+          "id": "farIn",
+          "type": "teleporter",
+          "x": 520,
+          "y": 300,
+          "props": {
+            "channel": "C",
+            "isEntry": true
+          }
+        },
+        {
+          "id": "farOut",
+          "type": "teleporter",
+          "x": 760,
+          "y": 300,
+          "props": {
+            "channel": "C",
+            "isEntry": false
+          }
+        },
+        {
+          "id": "spkFar",
+          "type": "speaker",
+          "x": 1000,
+          "y": 300,
+          "props": {
+            "volume": 0.3,
+            "pan": 0.6,
+            "reverb": 0.9
+          }
+        },
+        {
+          "id": "tsrc",
+          "type": "source",
+          "x": 80,
+          "y": 40,
+          "props": {
+            "interval": 16,
+            "midiNote": 62,
+            "noteIndex": -2,
+            "intensity": 0.3
+          }
+        },
+        {
+          "id": "tspl",
+          "type": "splitter",
+          "x": 200,
+          "y": 40,
+          "props": {
+            "behavior": "broadcast"
+          }
+        },
+        {
+          "id": "tg1",
+          "type": "gate",
+          "x": 320,
+          "y": 40,
+          "props": {
+            "probability": 0.55
+          }
+        },
+        {
+          "id": "st0",
+          "type": "scene_trigger",
+          "x": 440,
+          "y": 40,
+          "props": {
+            "targetSceneIndex": 0,
+            "behavior": "crossfade"
+          }
+        },
+        {
+          "id": "tg2",
+          "type": "gate",
+          "x": 320,
+          "y": 90,
+          "props": {
+            "probability": 0.1
+          }
+        },
+        {
+          "id": "st2",
+          "type": "scene_trigger",
+          "x": 440,
+          "y": 90,
+          "props": {
+            "targetSceneIndex": 2,
+            "behavior": "crossfade"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e70",
+          "from": "sh",
+          "to": "shT",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e71",
+          "from": "shT",
+          "to": "spkS",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e72",
+          "from": "gs",
+          "to": "gq",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e73",
+          "from": "gq",
+          "to": "gg",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e74",
+          "from": "gg",
+          "to": "gT",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e75",
+          "from": "gT",
+          "to": "spkGl",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e76",
+          "from": "gT",
+          "to": "farIn",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e77",
+          "from": "farOut",
+          "to": "spkFar",
+          "timingMode": "physical",
+          "durationBeats": null,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e78",
+          "from": "tsrc",
+          "to": "tspl",
+          "timingMode": "fixed",
+          "durationBeats": 2,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e79",
+          "from": "tspl",
+          "to": "tg1",
+          "timingMode": "fixed",
+          "durationBeats": 13,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e80",
+          "from": "tspl",
+          "to": "tg2",
+          "timingMode": "fixed",
+          "durationBeats": 13,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e81",
+          "from": "tg1",
+          "to": "st0",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        },
+        {
+          "id": "e82",
+          "from": "tg2",
+          "to": "st2",
+          "timingMode": "fixed",
+          "durationBeats": 0.5,
+          "targetParam": null,
+          "weight": 1
+        }
+      ],
+      "annotations": [],
+      "regions": [],
+      "vizMode": "editor",
+      "vizConfig": null,
+      "vizTransition": {
+        "type": "crossfade",
+        "durationBeats": 2
+      }
+    }
+  ],
+  "arrangement": [
+    {
+      "id": "slot-genesis",
+      "sceneId": "scene-genesis",
+      "startBeat": 0,
+      "channel": 0
+    }
+  ],
+  "channels": [
+    {
+      "id": "channel-0",
+      "name": "Organism",
+      "color": "#4fc3f7",
+      "muted": false,
+      "solo": false,
+      "volume": 1
+    }
+  ]
+}

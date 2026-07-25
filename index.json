@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "generated": "2026-07-25T20:06:44.839Z",
+  "version": 9,
+  "generated": "2026-07-25T20:30:10.121Z",
   "categories": [
     "Tutorials",
     "Demos",
@@ -429,6 +429,13 @@
       "description": "Full composition — 3 scenes",
       "scenes": 3,
       "path": "compositions/arrakis_awakening.sto"
+    },
+    {
+      "key": "autopoiesis",
+      "name": "Autopoiesis",
+      "description": "Full composition — 4 scenes",
+      "scenes": 4,
+      "path": "compositions/autopoiesis.sto"
     },
     {
       "key": "axiom_of_the_void",
