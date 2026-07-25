@@ -336,13 +336,13 @@
           "id": "cv_state_entropy",
           "from": "lfo_binary_state",
           "to": "gate_entropy",
-          "targetParam": "prob"
+          "targetParam": "probability"
         },
         {
           "id": "cv_state_order",
           "from": "lfo_binary_state",
           "to": "gate_order",
-          "targetParam": "prob"
+          "targetParam": "probability"
         },
         {
           "id": "cv_pan_chaos",

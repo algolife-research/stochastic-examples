@@ -299,13 +299,13 @@
           "id": "cv_opt",
           "from": "lfo_optimist",
           "to": "gate_optimist",
-          "targetParam": "prob"
+          "targetParam": "probability"
         },
         {
           "id": "cv_pess",
           "from": "lfo_pessimist",
           "to": "gate_pessimist",
-          "targetParam": "prob"
+          "targetParam": "probability"
         },
         {
           "id": "e_src_1",
