@@ -860,7 +860,7 @@
           "props": {
             "mode": "harmonic",
             "probability": 0.5,
-            "harmonicThreshold": 0.55,
+            "harmonicThreshold": 0.9,
             "energyThreshold": 0.1,
             "densityThreshold": 8,
             "useGlobalKey": true,

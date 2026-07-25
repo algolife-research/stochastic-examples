@@ -41,7 +41,7 @@
       "props": {
         "mode": "harmonic",
         "probability": 0.5,
-        "harmonicThreshold": 0.7,
+        "harmonicThreshold": 0.9,
         "energyThreshold": 0.1,
         "densityThreshold": 8,
         "useGlobalKey": true,
@@ -116,7 +116,7 @@
       "props": {
         "mode": "harmonic",
         "probability": 0.5,
-        "harmonicThreshold": 0.8,
+        "harmonicThreshold": 0.9,
         "energyThreshold": 0.2,
         "densityThreshold": 4,
         "useGlobalKey": true,

@@ -1,151 +1,186 @@
 {
-  "name": "Advanced: Gravity Tempo",
+  "name": "Advanced: Distance Ritardando",
   "category": "Physics & Timing",
-  "description": "Demonstrates gravity physics - heavy nodes (high mass) slow down approaching packets, creating ritardando effects.",
-  "bpm": 100,
+  "description": "One pulse fans across edges of growing length, so each note arrives later than the last - a ritardando drawn in pixels. Timing is pure geometry: 200px of edge is one beat.",
+  "bpm": 90,
   "nodes": [
     {
-      "id": "src1",
+      "id": "src",
       "type": "source",
       "x": 60,
-      "y": 200,
+      "y": 300,
       "props": {
-        "interval": 2,
-        "midiNote": 60,
+        "interval": 8,
+        "midiNote": 50,
         "noteIndex": -2,
         "intensity": 0.6
       }
     },
     {
-      "id": "light_gain",
-      "type": "gain",
-      "x": 200,
-      "y": 200,
+      "id": "fan",
+      "type": "splitter",
+      "x": 210,
+      "y": 300,
       "props": {
-        "value": 1
+        "behavior": "broadcast"
       }
     },
     {
-      "id": "pol1",
-      "type": "oscillator",
-      "x": 340,
-      "y": 200,
+      "id": "p1",
+      "type": "pitch",
+      "x": 360,
+      "y": 300,
       "props": {
-        "wave": "sine",
-        "attack": 0.01,
-        "decay": 0.4
+        "shift": 0
       }
     },
     {
-      "id": "out1",
+      "id": "s1",
       "type": "speaker",
-      "x": 480,
-      "y": 200,
+      "x": 420,
+      "y": 300,
       "props": {
-        "reverb": 0.3,
-        "pan": -0.5
+        "volume": 1.0,
+        "pan": -0.6,
+        "reverb": 0.5
       }
     },
     {
-      "id": "src2",
-      "type": "source",
-      "x": 60,
-      "y": 350,
+      "id": "p2",
+      "type": "pitch",
+      "x": 470,
+      "y": 180,
       "props": {
-        "interval": 2,
-        "midiNote": 60,
-        "noteIndex": -2,
-        "intensity": 0.6
+        "shift": 2
       }
     },
     {
-      "id": "heavy_gain",
-      "type": "gain",
-      "x": 200,
-      "y": 350,
-      "props": {
-        "value": 1
-      }
-    },
-    {
-      "id": "pol2",
-      "type": "oscillator",
-      "x": 340,
-      "y": 350,
-      "props": {
-        "wave": "sine",
-        "attack": 0.01,
-        "decay": 0.4
-      }
-    },
-    {
-      "id": "out2",
+      "id": "s2",
       "type": "speaker",
-      "x": 480,
-      "y": 350,
+      "x": 530,
+      "y": 180,
       "props": {
-        "reverb": 0.3,
-        "pan": 0.5
+        "volume": 0.9,
+        "pan": -0.3,
+        "reverb": 0.5
       }
     },
     {
-      "id": "src3",
-      "type": "source",
-      "x": 60,
-      "y": 500,
+      "id": "p3",
+      "type": "pitch",
+      "x": 600,
+      "y": 420,
       "props": {
-        "interval": 2,
-        "midiNote": 48,
-        "noteIndex": -2,
-        "intensity": 0.5
+        "shift": 4
       }
     },
     {
-      "id": "heavy_spk",
+      "id": "s3",
       "type": "speaker",
-      "x": 300,
-      "y": 500,
+      "x": 660,
+      "y": 420,
       "props": {
-        "reverb": 0.4,
-        "pan": 0
+        "volume": 0.85,
+        "pan": 0.0,
+        "reverb": 0.55
+      }
+    },
+    {
+      "id": "p4",
+      "type": "pitch",
+      "x": 750,
+      "y": 240,
+      "props": {
+        "shift": 5
+      }
+    },
+    {
+      "id": "s4",
+      "type": "speaker",
+      "x": 810,
+      "y": 240,
+      "props": {
+        "volume": 0.8,
+        "pan": 0.3,
+        "reverb": 0.6
+      }
+    },
+    {
+      "id": "p5",
+      "type": "pitch",
+      "x": 930,
+      "y": 360,
+      "props": {
+        "shift": 7
+      }
+    },
+    {
+      "id": "s5",
+      "type": "speaker",
+      "x": 990,
+      "y": 360,
+      "props": {
+        "volume": 0.75,
+        "pan": 0.6,
+        "reverb": 0.65
       }
     }
   ],
   "edges": [
     {
+      "id": "e0",
+      "from": "src",
+      "to": "fan"
+    },
+    {
       "id": "e1a",
-      "from": "src1",
-      "to": "light_gain"
+      "from": "fan",
+      "to": "p1"
     },
     {
       "id": "e1b",
-      "from": "light_gain",
-      "to": "pol1"
-    },
-    {
-      "id": "e1c",
-      "from": "pol1",
-      "to": "out1"
+      "from": "p1",
+      "to": "s1"
     },
     {
       "id": "e2a",
-      "from": "src2",
-      "to": "heavy_gain"
+      "from": "fan",
+      "to": "p2"
     },
     {
       "id": "e2b",
-      "from": "heavy_gain",
-      "to": "pol2"
-    },
-    {
-      "id": "e2c",
-      "from": "pol2",
-      "to": "out2"
+      "from": "p2",
+      "to": "s2"
     },
     {
       "id": "e3a",
-      "from": "src3",
-      "to": "heavy_spk"
+      "from": "fan",
+      "to": "p3"
+    },
+    {
+      "id": "e3b",
+      "from": "p3",
+      "to": "s3"
+    },
+    {
+      "id": "e4a",
+      "from": "fan",
+      "to": "p4"
+    },
+    {
+      "id": "e4b",
+      "from": "p4",
+      "to": "s4"
+    },
+    {
+      "id": "e5a",
+      "from": "fan",
+      "to": "p5"
+    },
+    {
+      "id": "e5b",
+      "from": "p5",
+      "to": "s5"
     }
   ]
 }

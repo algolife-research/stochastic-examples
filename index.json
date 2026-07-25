@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "generated": "2026-07-25T16:44:29.782Z",
+  "version": 4,
+  "generated": "2026-07-25T19:50:55.392Z",
   "categories": [
     "Tutorials",
     "Demos",
@@ -239,10 +239,10 @@
     },
     {
       "key": "gravity_tempo",
-      "name": "Advanced: Gravity Tempo",
+      "name": "Advanced: Distance Ritardando",
       "category": "Physics & Timing",
-      "description": "Demonstrates gravity physics - heavy nodes (high mass) slow down approaching packets, creating ritardando effects.",
-      "bpm": 100,
+      "description": "One pulse fans across edges of growing length, so each note arrives later than the last - a ritardando drawn in pixels. Timing is pure geometry: 200px of edge is one beat.",
+      "bpm": 90,
       "path": "examples/gravity_tempo.json"
     },
     {
